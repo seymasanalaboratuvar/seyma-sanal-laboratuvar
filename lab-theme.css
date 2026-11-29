@@ -1,0 +1,43 @@
+/* SHARED DARK SCIENCE THEME — Şeyma Sanal Biyoloji Laboratuvarı */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --lab-bg:#07131f;--lab-panel:#102536;--lab-panel2:#142d40;--lab-line:#244459;
+ --lab-teal:#43d9d0;--lab-cyan:#66d9ff;--lab-purple:#a78bfa;
+ --lab-text:#e9f5ff;--lab-muted:#9bb5c8;--lab-glow:0 0 28px #43d9d01b;
+}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% 0%,#12364a 0,transparent 35%),linear-gradient(145deg,#06121d,#091a29 55%,#07131f)!important;color:var(--lab-text)!important;font-family:Inter,system-ui,sans-serif!important}
+header,.header{background:#081927e8!important;border-color:var(--lab-line)!important;color:var(--lab-text)!important;backdrop-filter:blur(16px)}
+header a,.back{color:var(--lab-teal)!important}
+.brand{color:var(--lab-text)!important}
+main,.wrap{color:var(--lab-text)}
+.panel,.card,.controls,.control,.side>div,.bottom>div,.lab-wrap{
+ background:linear-gradient(145deg,#102536,#0c2030)!important;border:1px solid var(--lab-line)!important;color:var(--lab-text)!important;box-shadow:var(--lab-glow)!important
+}
+h1,h2,h3,h4,strong,label{color:var(--lab-text)}
+p,small,.note,.intro p{color:var(--lab-muted)}
+button,select,input,textarea{font-family:Inter,system-ui,sans-serif!important}
+button,.prep,.animal,.soft,.primary,.action,.level,.sample,.term,.tool{
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease
+}
+button:hover,.prep:hover,.animal:hover,.soft:hover,.primary:hover,.action:hover,.level:hover,.sample:hover,.term:hover,.tool:hover{transform:translateY(-2px)}
+button,.prep,.animal,.soft,.sample,.term,.quiz-question button{
+ background:#122c3e!important;color:var(--lab-text)!important;border-color:var(--lab-line)!important
+}
+button.active,.prep.active,.animal.sel,.level.active,.sample.correct{
+ border-color:var(--lab-teal)!important;box-shadow:0 0 0 2px #43d9d022!important;background:#153a48!important
+}
+.primary,.action{background:linear-gradient(110deg,#18a7a3,#43d9d0)!important;color:#06202a!important;border:0!important}
+.hero,.intro,.scene,.stage,.microscope,.viewer,.screen{
+ background:radial-gradient(ellipse at 50% 40%,#16435a,#0a2031 70%)!important;border-color:var(--lab-line)!important
+}
+.card,.panel,.lab-wrap,.detail-card{border-radius:20px!important}
+.stat,.mission,.event,.rel,.feedback,.current-level,.term,.quiz-question{
+ background:#132b3c!important;color:var(--lab-text)!important;border-color:var(--lab-line)!important
+}
+.eyebrow,.kicker,.live,.header-tag{color:var(--lab-teal)!important}
+footer{background:#06111b!important;color:var(--lab-muted)!important;border-top:1px solid var(--lab-line)}
+a{color:var(--lab-cyan)}
+input[type=range]{accent-color:var(--lab-teal)}
+canvas{border-radius:12px}
+@media(max-width:700px){header{flex-wrap:wrap;padding:12px!important}.layout,.lab-layout,.bottom{grid-template-columns:1fr!important}.panel{padding:14px!important}}
