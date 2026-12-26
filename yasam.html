@@ -2649,7 +2649,25 @@ function renderPhotosynthesisLab(host) {
 
         <div class="sim-readout" style="margin:14px 0">
           <strong>🔬 Deney düzeneği</strong>
-          <div style="font-size:48px;text-align:center;padding:12px">☀️ 🌱 🫧</div>
+          
+<style>
+.photo-demo-scene{position:relative;min-height:250px;overflow:hidden;border-radius:18px;margin:12px 0;padding:12px;background:radial-gradient(ellipse at 50% 100%,#1b7867,#123f52 55%,#0b2639);border:1px solid #397080}
+.photo-demo-sun{position:absolute;top:18px;left:calc(50% - 27px);width:54px;height:54px;border-radius:50%;background:#ffd36b;box-shadow:0 0 28px #ffd36b99;transition:all .25s}
+.photo-demo-rays{position:absolute;top:72px;left:50%;width:190px;height:120px;transform:translateX(-50%);background:repeating-linear-gradient(105deg,transparent 0 18px,#ffe59a88 19px 21px,transparent 22px 38px);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);opacity:.6;transition:opacity .25s}
+.photo-demo-plant{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:88px;line-height:1;transition:filter .25s,scale .25s}
+.photo-demo-bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.photo-demo-bubble{position:absolute;bottom:78px;border:2px solid #b5ffff;border-radius:50%;background:#a8f4f244;animation:photoDemoRise var(--dur) linear infinite;animation-delay:var(--delay)}
+@keyframes photoDemoRise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-175px) translateX(var(--drift));opacity:0}}
+.photo-demo-caption{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;color:#e0ffff;font-size:12px;font-weight:700}
+</style>
+<div class="photo-demo-scene" id="photoScene">
+ <div class="photo-demo-sun" id="photoSun"></div>
+ <div class="photo-demo-rays" id="photoRays"></div>
+ <div class="photo-demo-bubbles" id="photoBubbles"></div>
+ <div class="photo-demo-plant" id="photoPlant">🌿</div>
+ <div class="photo-demo-caption" id="photoSceneCaption">Fotosentez modeli hazırlanıyor...</div>
+</div>
+
           <p>Su bitkisinin fotosentez sırasında oluşturduğu oksijen miktarını modelle.</p>
         </div>
 
@@ -2731,6 +2749,46 @@ function renderPhotosynthesisLab(host) {
 
     rateValue.textContent = rate;
     bar.style.width = rate + "%";
+    
+const sun = host.querySelector("#photoSun");
+const rays = host.querySelector("#photoRays");
+const plant = host.querySelector("#photoPlant");
+const bubbles = host.querySelector("#photoBubbles");
+const sceneCaption = host.querySelector("#photoSceneCaption");
+
+if (sun && rays && plant && bubbles && sceneCaption) {
+  sun.style.opacity = String(0.35 + l / 155);
+  sun.style.boxShadow =
+    "0 0 " + (12 + l * 0.45) + "px #ffd36b99";
+
+  rays.style.opacity = String(0.08 + l / 115);
+
+  plant.style.scale = String(0.88 + rate / 500);
+  plant.style.filter =
+    "drop-shadow(0 0 " + (3 + rate / 7) +
+    "px rgba(100,255,180,.75))";
+
+  bubbles.innerHTML = "";
+
+  const count = rate === 0 ? 0 : Math.max(1, Math.round(rate / 9));
+
+  for (let i = 0; i < count; i++) {
+    const bubble = document.createElement("span");
+    bubble.className = "photo-demo-bubble";
+    bubble.style.left = (35 + Math.random() * 30) + "%";
+    bubble.style.width = bubble.style.height =
+      (6 + Math.random() * 8) + "px";
+    bubble.style.setProperty("--dur", (2 + Math.random() * 2) + "s");
+    bubble.style.setProperty("--delay", (-Math.random() * 3) + "s");
+    bubble.style.setProperty("--drift", (Math.random() * 40 - 20) + "px");
+    bubbles.appendChild(bubble);
+  }
+
+  sceneCaption.textContent = rate === 0
+    ? "Fotosentez hızı sıfır · Oksijen çıkışı yok"
+    : "Fotosentez hızı %" + rate + " · Oksijen kabarcıkları yükseliyor";
+}
+
 
     if (rate === 0) {
       status.textContent = "Fotosentez hızı sıfır!";
