@@ -85,6 +85,24 @@
   .progress #bar{background:linear-gradient(90deg,#18a7a3,#43d9d0)!important}
   .scoreline,.quiz-top,.question-box .note{color:#b9ccda!important}
   @media(max-width:620px){.station-body{padding:16px!important}.sim-layout,.sort-bank,.sort-zones{grid-template-columns:1fr!important}}
+
+  /* MINI LABORATUVARLAR: beyaz dış kabukları koyu temaya uyarla */
+  .module-banner,.module-body,.module-columns,.module-info,.mini-lab,
+  .mini-lab>div,.mini-lab section{
+    background:linear-gradient(145deg,#102b3d,#0b2030)!important;
+    color:#e9f5ff!important;border-color:#31536a!important;
+  }
+  .module-banner,.mini-lab{border:1px solid #31536a!important;border-radius:18px!important;box-shadow:0 10px 26px rgba(0,0,0,.2)!important}
+  .module-banner h3,.module-banner h4,.module-body h3,.module-body h4,.module-info strong,.mini-lab strong{color:#effaff!important}
+  .module-banner p,.module-body p,.module-info p,.mini-lab p,.module-banner .note,.module-body .note{color:#bdd0dc!important}
+  .module-banner .kicker,.module-body .kicker,.mini-lab .kicker{color:#73eee2!important}
+  .module-banner .mini-feedback,.module-body .mini-feedback{background:#153347!important;color:#e9f5ff!important;border:1px solid #31536a!important}
+  .module-banner .mini-feedback.good,.module-body .mini-feedback.good{background:#123d36!important;color:#b9f3d9!important;border-color:#2b9b7b!important}
+  .module-banner .mini-feedback.bad,.module-body .mini-feedback.bad{background:#482b35!important;color:#ffd0d6!important;border-color:#a65363!important}
+  .sim-temp{background:#15384b!important;color:#65e4dc!important;border-color:#43d9d0!important}
+  .sim-readout #thermoActions,.sim-readout #thermoActions *{background:#15384b!important;color:#d9edf5!important;border-color:#31566b!important}
+  .sim-readout #thermoActions{padding:12px!important;border-radius:12px!important}
+  .sim-gauge .note{color:#a9c3d2!important}
   `;
 
   function install() {
