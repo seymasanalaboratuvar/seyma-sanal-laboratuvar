@@ -1,388 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Şeyma Hocanın Sanal Laboratuvarı | Mikroskop</title>
+<link rel="stylesheet" href="lab-theme.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-:root{--purple:#7138c5;--ink:#24184e;--lav:#f4efff;--line:#e8defb}
+:root{--teal:#42d6c5;--panel:#102c3b;--line:#285064;--muted:#a9c2ce}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#faf7ff,#eee7ff);font-family:Nunito,sans-serif;color:var(--ink)}
-header{padding:18px 6%;background:#fff;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.brand{font-weight:900;color:var(--purple);font-size:18px}
-.back{color:var(--purple);text-decoration:none;font-weight:800}
-main{max-width:1120px;margin:35px auto;padding:0 18px}
-.intro{text-align:center;margin-bottom:25px}
-.eyebrow{color:var(--purple);font-size:11px;font-weight:900;letter-spacing:2px}
-h1{font-size:clamp(27px,4vw,40px);margin:7px 0}
-.intro p{color:#77718e}
-.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:20px;box-shadow:0 12px 35px #50318b10}
-h2{font-size:20px;margin:0 0 15px}
-.preparats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.prep{border:1px solid var(--line);background:#fff;border-radius:15px;padding:14px;text-align:left;cursor:pointer;font:800 14px Nunito;color:var(--ink)}
-.prep.active{border:2px solid var(--purple);background:#f4efff}
-.prep span{display:block;font-size:25px;margin-bottom:5px}
-.microscope{background:#142d35;border-radius:20px;padding:14px}
-.screen{height:390px;background:#101b25;border-radius:13px;overflow:hidden;position:relative}
-canvas{width:100%;height:100%;display:block}
-.screen-label{position:absolute;top:12px;left:14px;color:white;background:#101b25bb;padding:7px 12px;border-radius:20px;font-size:11px}
-.controls{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:17px 5px 5px;color:white}
-select,input{accent-color:#a77bea}
-select{padding:10px;border-radius:10px;border:0;font:700 13px Nunito}
-button{font-family:Nunito}
+body{margin:0;background:#071c2a;color:#edf7fa;font-family:Nunito,sans-serif}
+header{position:sticky;top:0;z-index:5;padding:15px 4%;background:#061522ed;border-bottom:1px solid #214254;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-weight:900}.back{color:var(--teal);text-decoration:none;font-weight:800}
+main{max-width:1120px;margin:28px auto;padding:0 18px}
+.panel,.intro{background:linear-gradient(145deg,#102b3b,#0c2433);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 12px 35px #0002}
+.intro{text-align:center}.eyebrow,.kicker{color:var(--teal);font-size:11px;font-weight:900;letter-spacing:1.7px}
+h1{font-size:clamp(26px,4vw,39px);margin:8px 0}h2{font-size:19px;margin:0 0 14px}h3{margin:0 0 8px}
+p{color:#c1d4dc;line-height:1.55}
+.preparats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prep,.action,.secondary{font:800 14px Nunito;cursor:pointer;border-radius:13px;padding:13px;color:#edf7fa;background:#173b4d;border:1px solid #31596b;text-align:left}
+.prep span{display:block;font-size:25px;margin-bottom:5px}.prep.active{border:2px solid var(--teal);background:#164b55}
+.microscope{background:#091923;border:1px solid #294b5b;border-radius:18px;padding:13px}
+.screen{height:390px;position:relative;overflow:hidden;border-radius:13px;background:#101b25;touch-action:pan-y}
+canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.screen-label{position:absolute;top:12px;left:14px;color:white;background:#101b25bb;padding:7px 12px;border-radius:20px;font-size:11px;pointer-events:none}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:15px 5px 5px;color:white}
 .control-group{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800}
-input[type=range]{width:115px}
-.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:13px}
-.stat{background:#f3edff;padding:9px 15px;border-radius:12px;font-size:12px;font-weight:800}
-.note{font-size:12px;color:#817895;text-align:center;margin:13px 0 0}
-textarea{width:100%;min-height:115px;border:1px solid var(--line);border-radius:13px;padding:13px;font:14px Nunito;resize:vertical}
-.action{background:var(--purple);color:white;border:0;padding:11px 18px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:10px}
-.observation{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.quiz-question{background:#f7f3ff;padding:15px;border-radius:14px;margin:10px 0}
-.quiz-question button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;padding:10px 12px;border-radius:9px;margin-top:7px;cursor:pointer;color:var(--ink)}
-.feedback{font-weight:800;font-size:13px;margin-top:9px}
-footer{text-align:center;color:#8d84a5;padding:25px;font-size:12px}
-@media(max-width:650px){.preparats{grid-template-columns:1fr}.screen{height:300px}.panel{padding:15px}}
+select{padding:10px;border-radius:10px;border:1px solid #416273;background:#173b4d;color:white;font:700 13px Nunito}
+input{accent-color:var(--teal)}input[type=range]{width:115px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#173b4d;border:1px solid #31596b;padding:9px 13px;border-radius:12px;font-size:12px;font-weight:800}
+.action{background:#168c84;border:0;color:white;text-align:center}.secondary{background:#173b4d}
+.note{font-size:12px;color:var(--muted);text-align:center}
+textarea{width:100%;min-height:110px;border:1px solid #416273;background:#0b2230;color:white;border-radius:13px;padding:13px;font:14px Nunito;resize:vertical}
+.observation{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.feedback{font-weight:800;font-size:13px;margin-top:9px;color:var(--teal)}
+.quiz-question,.info-card{background:#143344;padding:15px;border-radius:14px;margin:10px 0;border:1px solid #294e60}
+.quiz-question button{display:block;width:100%;text-align:left;border:1px solid #31596b;background:#0e2938;padding:10px 12px;border-radius:9px;margin-top:7px;cursor:pointer;color:#edf7fa}
+.structure-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.structure-buttons button{background:#173b4d;border:1px solid #31596b;color:white;padding:11px;border-radius:11px;cursor:pointer;font:800 13px Nunito}
+.structure-buttons button.active{border:2px solid var(--teal);background:#164b55}
+footer{text-align:center;color:#91aeba;padding:25px;font-size:12px}
+@media(max-width:650px){.preparats{grid-template-columns:1fr}.screen{height:300px}.panel{padding:15px}header{flex-wrap:wrap}}
+@media print{header,.no-print,#quizPanel{display:none!important}body{background:white;color:#152b36}.panel,.intro{box-shadow:none;background:white;color:#152b36;border:1px solid #aaa}p{color:#333}}
 </style>
-<link rel="stylesheet" href="lab-theme.css">
 </head>
 <body>
-<header>
-<div class="brand">🧬 Şeyma Hocanın Sanal Laboratuvarı</div>
-<a class="back" href="index.html">← Hücre laboratuvarına dön</a>
-</header>
-
+<header><div class="brand">🧬 Şeyma Hocanın Sanal Biyoloji Laboratuvarı</div><a class="back" href="index.html">← Ana sayfaya dön</a></header>
 <main>
-<section class="intro">
-<span class="eyebrow">DİJİTAL DENEY ALANI · 02</span>
-<h1>🔬 Mikroskop Laboratuvarı</h1>
-<p>Preparatını seç, büyütmeyi ayarla ve hücreleri keşfet.</p>
-</section>
-
-<section class="panel">
-<h2>1. İncelemek istediğin preparatı seç</h2>
-<div class="preparats">
+<section class="intro"><span class="eyebrow">DİJİTAL DENEY ALANI · 02</span><h1>🔬 Mikroskop Laboratuvarı</h1><p>Preparatını seç, büyütmeyi ayarla, hücreleri incele ve gözlem raporunu oluştur.</p></section>
+<section class="panel"><h2>1. İncelemek istediğin preparatı seç</h2><div class="preparats">
 <button class="prep active" data-kind="onion"><span>🧅</span>Soğan zarı hücresi</button>
 <button class="prep" data-kind="cheek"><span>🧫</span>Ağız içi epitel hücresi</button>
 <button class="prep" data-kind="leaf"><span>🌿</span>Elodea yaprak hücresi</button>
-</div>
-</section>
-
-<section class="panel">
-<h2>2. Mikroskop görüntüsü</h2>
-<div class="microscope">
-<div class="screen">
-<canvas id="view"></canvas>
-<div class="screen-label" id="sampleLabel">SOĞAN ZARI · PREPARAT</div>
-</div>
+</div></section>
+<section class="panel"><h2>2. Mikroskop görüntüsü</h2><div class="microscope">
+<div class="screen" id="screen"><canvas id="view"></canvas><div class="screen-label" id="sampleLabel">SOĞAN ZARI · PREPARAT</div></div>
 <div class="controls">
-<label class="control-group">Objektif
-<select id="objective">
-<option value="4">4x</option>
-<option value="10" selected>10x</option>
-<option value="40">40x</option>
-</select>
-</label>
+<label class="control-group">Objektif <select id="objective"><option value="4">4x</option><option value="10" selected>10x</option><option value="40">40x</option></select></label>
 <label class="control-group">Oküler 10x</label>
-<label class="control-group">Odak
-<input id="focus" type="range" min="0" max="10" value="5">
-</label>
-</div>
-<div class="stats">
-<div class="stat" id="magnification">Toplam büyütme: 100x</div>
-<div class="stat" id="focusStatus">Odak: Orta</div>
-</div>
-</div>
-<p class="note">Eğitim amaçlı şematik mikroskop simülasyonudur. Görüntüler gerçek mikroskop fotoğrafı değildir.</p>
-</section>
-
-<section class="panel">
-<h2>3. Gözlem defterim 📝</h2>
-<p>Gördüğün hücresel yapıları ve dikkatini çeken özellikleri yaz.</p>
-<textarea id="notes" placeholder="Örneğin: Hücreler köşeli ve yan yana dizilmiş görünüyor..."></textarea>
-<div class="observation">
-<button class="action" id="saveNote">Gözlemimi kaydet</button>
-<span class="feedback" id="noteFeedback"></span>
-</div>
-</section>
-
-<section class="panel">
-<h2>4. Bilgini kontrol et</h2>
-<div class="quiz-question">
-<strong>Soğan zarı hücrelerinde hücre sınırlarını belirginleştiren yapı hangisidir?</strong>
-<button data-answer="wrong">Hücre zarı tek başına</button>
-<button data-answer="correct">Hücre duvarı</button>
-<button data-answer="wrong">Kloroplast</button>
-<div class="feedback"></div>
-</div>
-<div class="quiz-question">
-<strong>Elodea yaprak hücrelerinde yeşil renkli yapılar hangileridir?</strong>
-<button data-answer="wrong">Lizozomlar</button>
-<button data-answer="correct">Kloroplastlar</button>
-<button data-answer="wrong">Sentrozomlar</button>
-<div class="feedback"></div>
-</div>
-</section>
-<section class="panel" id="structureLab">
-  <h2>5. Hücre Yapılarını Keşfet 🔬</h2>
-  <p>İncelediğin preparatta bulunan bir yapıyı seç ve görevini öğren.</p>
-
-  <div id="structureButtons" class="preparats"></div>
-
-  <div id="structureInfo" style="margin-top:18px;padding:20px;background:#f4efff;border-radius:16px;">
-    <h3 id="structureTitle">Bir hücre yapısı seç</h3>
-    <p id="structureDescription">Seçtiğin yapının açıklaması burada görünecek.</p>
-    <strong id="structureFunction"></strong>
-  </div>
-</section></main>
-
-<footer>KEŞFET · İNCELE · ÖĞREN | Şeyma Hocanın Sanal Laboratuvarı</footer>
-
+<label class="control-group">Odak <input id="focus" type="range" min="0" max="10" value="5"></label>
+<button class="secondary" id="centerView" type="button">⌖ Görüntüyü ortala</button>
+</div><div class="stats"><div class="stat" id="magnification">Toplam büyütme: 100x</div><div class="stat" id="focusStatus">Odak: Orta</div><div class="stat" id="pointStatus">Gözlem noktası: seçilmedi</div></div></div>
+<p class="note">Görüntüyü sürükleyerek alanı gez. Bir noktaya tıklayarak gözlem konumunu işaretle. Eğitim amaçlı dijital görüntüleme simülasyonudur.</p></section>
+<section class="panel"><h2>3. Hücre yapılarını keşfet</h2><p>Seçili preparata göre listelenen yapılara dokun. Açıklama ve görev bilgisi aşağıda görüntülenir.</p><div class="structure-buttons" id="structureButtons"></div><div class="info-card"><h3 id="structureTitle">Bir yapı seç</h3><p id="structureDescription">İncelemek istediğin hücre yapısına dokun.</p><strong id="structureFunction"></strong></div></section>
+<section class="panel"><h2>4. Gözlem defterim 📝</h2><p>Preparatta gördüğün hücre biçimini, belirgin yapıları ve dikkatini çeken özellikleri yaz.</p><textarea id="notes" placeholder="Örneğin: Hücreler köşeli ve yan yana dizilmiş görünüyor..."></textarea><div class="observation no-print"><button class="action" id="saveNote">Gözlemimi kaydet</button><button class="action" id="printReport">📄 Gözlem raporu / PDF</button><span class="feedback" id="noteFeedback"></span></div><div class="stat" id="savedObservation" style="display:block;margin-top:12px">Henüz gözlem kaydedilmedi.</div></section>
+<section class="panel" id="quizPanel"><h2>5. Bilgini kontrol et</h2>
+<div class="quiz-question"><strong>Soğan zarı hücrelerinde hücre sınırlarını belirginleştiren yapı hangisidir?</strong><button data-answer="wrong">Hücre zarı tek başına</button><button data-answer="correct">Hücre duvarı</button><button data-answer="wrong">Kloroplast</button><div class="feedback"></div></div>
+<div class="quiz-question"><strong>Elodea yaprak hücrelerinde yeşil renkli yapılar hangileridir?</strong><button data-answer="wrong">Lizozomlar</button><button data-answer="correct">Kloroplastlar</button><button data-answer="wrong">Sentrozomlar</button><div class="feedback"></div></div>
+</section></main><footer>KEŞFET · İNCELE · ÖĞREN | Şeyma Hocanın Sanal Laboratuvarı</footer>
 <script>
-const canvas=document.getElementById('view');
-const ctx=canvas.getContext('2d');
-const objective=document.getElementById('objective');
-const focus=document.getElementById('focus');
-const magnification=document.getElementById('magnification');
-const focusStatus=document.getElementById('focusStatus');
-let kind='onion';
-
-const names={
- onion:'SOĞAN ZARI · PREPARAT',
- cheek:'AĞIZ İÇİ EPİTELİ · PREPARAT',
- leaf:'ELODEA YAPRAĞI · PREPARAT'
-};
-
-function resize(){
- const r=canvas.getBoundingClientRect();
- const dpr=window.devicePixelRatio||1;
- canvas.width=r.width*dpr;
- canvas.height=r.height*dpr;
- ctx.setTransform(dpr,0,0,dpr,0,0);
- draw();
+const canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),objective=document.getElementById('objective'),focus=document.getElementById('focus');
+const magnification=document.getElementById('magnification'),focusStatus=document.getElementById('focusStatus');
+let kind='onion',panX=0,panY=0,drag=null,point=null,savedNote='';
+const names={onion:'SOĞAN ZARI · PREPARAT',cheek:'AĞIZ İÇİ EPİTELİ · PREPARAT',leaf:'ELODEA YAPRAĞI · PREPARAT'};
+const microPhotos={onion:new Image(),cheek:new Image(),leaf:new Image()};
+microPhotos.onion.src='https://commons.wikimedia.org/wiki/Special:FilePath/Onion%20epidermis%20high%20power.jpg';
+microPhotos.cheek.src='https://commons.wikimedia.org/wiki/Special:FilePath/Microscopic%20Image%20of%20Human%20Cheek%20Cells.jpg';
+microPhotos.leaf.src='https://commons.wikimedia.org/wiki/Special:FilePath/Elodea%20cells%20under%20microscope.jpg';
+Object.values(microPhotos).forEach(img=>{img.onload=draw;img.onerror=()=>{draw();console.warn('Mikroskop görseli yüklenemedi:',img.src)}});
+function resize(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;ctx.clearRect(0,0,w,h);
+ const img=microPhotos[kind];
+ if(!img.complete||!img.naturalWidth){ctx.fillStyle='#142d35';ctx.fillRect(0,0,w,h);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='16px Nunito';ctx.fillText('Mikroskop görüntüsü yükleniyor...',w/2,h/2);return}
+ const level=Number(objective.value),f=Number(focus.value),scale=level===4?1:level===10?1.5:2.5;
+ const cropW=img.naturalWidth/scale,cropH=img.naturalHeight/scale;
+ const sx=Math.max(0,Math.min(img.naturalWidth-cropW,(img.naturalWidth-cropW)/2+panX*(img.naturalWidth-cropW)/2));
+ const sy=Math.max(0,Math.min(img.naturalHeight-cropH,(img.naturalHeight-cropH)/2+panY*(img.naturalHeight-cropH)/2));
+ const ratio=cropW/cropH,screenRatio=w/h;let sw=cropW,sh=cropH;
+ if(ratio>screenRatio)sw=cropH*screenRatio;else sh=cropW/screenRatio;
+ ctx.save();ctx.filter=`blur(${(10-f)*.45}px)`;
+ ctx.drawImage(img,sx+(cropW-sw)/2,sy+(cropH-sh)/2,sw,sh,0,0,w,h);ctx.restore();
+ const grad=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.7);
+ grad.addColorStop(0,'#00000000');grad.addColorStop(1,'#101b2522');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+ if(point){ctx.beginPath();ctx.arc(point.x*w,point.y*h,12,0,Math.PI*2);ctx.strokeStyle='#55f2dc';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(point.x*w,point.y*h,3,0,Math.PI*2);ctx.fillStyle='#55f2dc';ctx.fill()}
 }
-
-
-const microPhotos = {
-  onion: new Image(),
-  cheek: new Image(),
-  leaf: new Image()
+document.querySelectorAll('.prep[data-kind]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.prep[data-kind]').forEach(b=>b.classList.toggle('active',b===btn));
+ kind=btn.dataset.kind;panX=panY=0;point=null;document.getElementById('sampleLabel').textContent=names[kind];
+ document.getElementById('pointStatus').textContent='Gözlem noktası: seçilmedi';draw();renderStructures();
+}));
+objective.addEventListener('change',()=>{magnification.textContent='Toplam büyütme: '+(Number(objective.value)*10)+'x';panX=panY=0;draw()});
+focus.addEventListener('input',()=>{const v=Number(focus.value);focusStatus.textContent='Odak: '+(v<3?'Bulanık':v<7?'Orta':'Net');draw()});
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){panX=Math.max(-1,Math.min(1,drag.px-dx/canvas.clientWidth*1.6));panY=Math.max(-1,Math.min(1,drag.py-dy/canvas.clientHeight*1.6));draw()}});
+canvas.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved){const r=canvas.getBoundingClientRect();point={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};document.getElementById('pointStatus').textContent='Gözlem noktası: %'+Math.round(point.x*100)+' / %'+Math.round(point.y*100);draw()}drag=null});
+canvas.addEventListener('pointercancel',()=>drag=null);
+document.getElementById('centerView').addEventListener('click',()=>{panX=panY=0;point=null;document.getElementById('pointStatus').textContent='Görüntü ortalandı';draw()});
+const structureData={
+ onion:[['Hücre duvarı','Hücreyi çevreleyen, şekil ve destek sağlayan sert yapıdır.','Görevi: Hücreye dayanıklılık ve şekil kazandırmak.'],['Çekirdek','Hücrenin kalıtsal materyalini taşır.','Görevi: Hücresel faaliyetleri yönetmek.'],['Sitoplazma','Hücre zarı ile çekirdek arasını dolduran yarı akışkan bölgedir.','Görevi: Metabolik olaylara ortam sağlamak.'],['Koful','Hücre içinde sıvı ve çeşitli maddeleri bulundurabilir.','Görevi: Depolama ve su dengesine katkı sağlamak.']],
+ cheek:[['Hücre zarı','Hücreyi dış ortamdan ayıran seçici geçirgen yapıdır.','Görevi: Madde alışverişini düzenlemek.'],['Çekirdek',"DNA'nın bulunduğu hücresel yapıdır.",'Görevi: Hücresel faaliyetleri yönetmek.'],['Sitoplazma','Hücre zarının içinde bulunan jel kıvamındaki bölgedir.','Görevi: Hücresel tepkimelere ortam sağlamak.']],
+ leaf:[['Hücre duvarı','Bitki hücresine şekil ve dayanıklılık kazandırır.','Görevi: Hücreyi desteklemek ve korumak.'],['Kloroplast','Klorofil pigmenti içeren organeldir.','Görevi: Fotosentezin gerçekleşmesini sağlamak.'],['Sitoplazma','Organellerin bulunduğu hücre içi ortamdır.','Görevi: Metabolik olaylara ortam sağlamak.'],['Koful','Hücre özsuyunu içeren zarlı yapıdır.','Görevi: Depolama ve turgor basıncına katkı sağlamak.']]
 };
-microPhotos.onion.src =
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Onion%20epidermis%20high%20power.jpg";
-
-microPhotos.cheek.src =
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Microscopic%20Image%20of%20Human%20Cheek%20Cells.jpg";
-
-microPhotos.leaf.src =
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Elodea%20cells%20under%20microscope.jpg";
-
-Object.values(microPhotos).forEach(img => {
-  img.onload = draw;
-  img.onerror = () => console.error("Mikroskop görseli yüklenemedi:", img.src);
-});
-
-function draw() {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-
-  ctx.clearRect(0, 0, w, h);
-
-  const img = microPhotos[kind];
-
-  if (!img.complete || !img.naturalWidth) {
-    ctx.fillStyle = "#142d35";
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "16px Nunito";
-    ctx.textAlign = "center";
-    ctx.fillText("Görüntü yükleniyor...", w/2, h/2);
-    return;
-  }
-
-  const level = Number(objective.value);
-  const f = Number(focus.value);
-
-  const scale = level === 4 ? 1 : level === 10 ? 1.5 : 2.5;
-
-  const cropW = img.naturalWidth / scale;
-  const cropH = img.naturalHeight / scale;
-
-  const sx = (img.naturalWidth - cropW) / 2;
-  const sy = (img.naturalHeight - cropH) / 2;
-
-  const imageRatio = cropW / cropH;
-  const screenRatio = w / h;
-
-  let sw = cropW;
-  let sh = cropH;
-
-  if (imageRatio > screenRatio) {
-    sw = cropH * screenRatio;
-  } else {
-    sh = cropW / screenRatio;
-  }
-
-  ctx.save();
-  ctx.filter = `blur(${(10-f)*0.45}px)`;
-
-  ctx.drawImage(
-    img,
-    sx + (cropW-sw)/2,
-    sy + (cropH-sh)/2,
-    sw,
-    sh,
-    0,
-    0,
-    w,
-    h
-  );
-
-  ctx.restore();
-
-  const grad = ctx.createRadialGradient(
-    w/2, h/2, Math.min(w,h)*0.3,
-    w/2, h/2, Math.max(w,h)*0.7
-  );
-
-  grad.addColorStop(0, "#00000000");
-  grad.addColorStop(1, "#101b2522");
-
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
+function renderStructures(){
+ const box=document.getElementById('structureButtons');box.innerHTML='';
+ structureData[kind].forEach((item,i)=>{const b=document.createElement('button');b.textContent=item[0];b.addEventListener('click',()=>{
+  box.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.getElementById('structureTitle').textContent=item[0];document.getElementById('structureDescription').textContent=item[1];document.getElementById('structureFunction').textContent=item[2];
+ });box.appendChild(b)});
+ document.getElementById('structureTitle').textContent='Bir yapı seç';document.getElementById('structureDescription').textContent='Seçtiğin yapının açıklaması burada görünecek.';document.getElementById('structureFunction').textContent='';
 }
-
- document.querySelectorAll('.prep').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  document.querySelectorAll('.prep').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  kind=btn.dataset.kind;
-  document.getElementById('sampleLabel').textContent=names[kind];
-  draw();
- });
-});
-
-objective.addEventListener('change',()=>{
- magnification.textContent='Toplam büyütme: '+(Number(objective.value)*10)+'x';
- draw();
-});
-focus.addEventListener('input',()=>{
- const v=Number(focus.value);
- focusStatus.textContent='Odak: '+(v<3?'Bulanık':v<7?'Orta':'Net');
- draw();
-});
-
-document.getElementById('saveNote').addEventListener('click',()=>{
- const note=document.getElementById('notes').value.trim();
- document.getElementById('noteFeedback').textContent=note?'Gözlemin kaydedildi!':'Önce gözlemini yazmalısın.';
-});
-
-document.querySelectorAll('.quiz-question').forEach(q=>{
- q.querySelectorAll('button').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-   const feedback=q.querySelector('.feedback');
-   feedback.textContent=btn.dataset.answer==='correct'?'Doğru cevap! 🎉':'Tekrar düşün, ipuçlarını incele.';
-   feedback.style.color=btn.dataset.answer==='correct'?'#21865b':'#b44a5a';
-  });
- });
-});
-const structureData = {
-  onion: [
-    {
-      name: "Hücre duvarı",
-      description: "Hücreyi çevreleyen, şekil ve destek sağlayan sert yapıdır.",
-      func: "Görevi: Hücreye dayanıklılık ve şekil kazandırmak."
-    },
-    {
-      name: "Çekirdek",
-      description: "Hücrenin kalıtsal materyalini taşır.",
-      func: "Görevi: Hücresel faaliyetleri yönetmek."
-    },
-    {
-      name: "Sitoplazma",
-      description: "Hücre zarı ile çekirdek arasını dolduran yarı akışkan bölgedir.",
-      func: "Görevi: Birçok metabolik olayın gerçekleştiği ortamı sağlamak."
-    },
-    {
-      name: "Koful",
-      description: "Hücre içinde sıvı ve çeşitli maddeleri bulundurabilir.",
-      func: "Görevi: Depolama ve su dengesine katkı sağlamak."
-    }
-  ],
-  cheek: [
-    {
-      name: "Hücre zarı",
-      description: "Hücreyi dış ortamdan ayıran seçici geçirgen yapıdır.",
-      func: "Görevi: Madde alışverişini düzenlemek."
-    },
-    {
-      name: "Çekirdek",
-      description: "DNA'nın bulunduğu hücresel yapıdır.",
-      func: "Görevi: Hücresel faaliyetleri yönetmek."
-    },
-    {
-      name: "Sitoplazma",
-      description: "Hücre zarının içinde bulunan jel kıvamındaki bölgedir.",
-      func: "Görevi: Hücresel tepkimelere ortam sağlamak."
-    }
-  ],
-  leaf: [
-    {
-      name: "Hücre duvarı",
-      description: "Bitki hücresine şekil ve dayanıklılık kazandırır.",
-      func: "Görevi: Hücreyi desteklemek ve korumak."
-    },
-    {
-      name: "Kloroplast",
-      description: "Klorofil pigmenti içeren organeldir.",
-      func: "Görevi: Fotosentezin gerçekleşmesini sağlamak."
-    },
-    {
-      name: "Sitoplazma",
-      description: "Organellerin bulunduğu hücre içi ortamdır.",
-      func: "Görevi: Metabolik olaylara ortam sağlamak."
-    },
-    {
-      name: "Koful",
-      description: "Hücre özsuyunu içeren zarlı yapıdır.",
-      func: "Görevi: Depolama ve turgor basıncına katkı sağlamak."
-    }
-  ]
-};
-
-function renderStructures() {
-  const container = document.getElementById("structureButtons");
-  container.innerHTML = "";
-
-  structureData[kind].forEach(item => {
-    const button = document.createElement("button");
-    button.className = "prep";
-    button.textContent = item.name;
-
-    button.addEventListener("click", () => {
-      document.getElementById("structureTitle").textContent = item.name;
-      document.getElementById("structureDescription").textContent = item.description;
-      document.getElementById("structureFunction").textContent = item.func;
-    });
-
-    container.appendChild(button);
-  });
-
-  document.getElementById("structureTitle").textContent = "Bir yapı seç";
-  document.getElementById("structureDescription").textContent =
-    "İncelemek istediğin hücre yapısına tıkla.";
-  document.getElementById("structureFunction").textContent = "";
-}
-
-document.querySelectorAll(".prep").forEach(button => {
-  button.addEventListener("click", renderStructures);
-});
-
 renderStructures();
-window.addEventListener('resize',resize);
-resize();
+document.getElementById('saveNote').addEventListener('click',()=>{
+ const note=document.getElementById('notes').value.trim();if(!note){document.getElementById('noteFeedback').textContent='Önce gözlemini yazmalısın.';return}
+ savedNote=note;document.getElementById('savedObservation').textContent='✓ Gözlemin kaydedildi: '+note;document.getElementById('noteFeedback').textContent='Gözlemin bu oturum için kaydedildi.';
+});
+document.getElementById('printReport').addEventListener('click',()=>{
+ const note=savedNote||document.getElementById('notes').value.trim();if(!note){document.getElementById('noteFeedback').textContent='Rapor için önce gözlemini yaz.';return}
+ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const report=window.open('','_blank');if(!report){document.getElementById('noteFeedback').textContent='Açılır pencereye izin vermelisin.';return}
+ report.document.write('<!doctype html><html lang="tr"><meta charset="utf-8"><title>Mikroskop Gözlem Raporu</title><style>body{font:16px Arial;max-width:760px;margin:40px auto;padding:20px;color:#18313d}h1{color:#087f79}section{border:1px solid #ccd8dc;border-radius:12px;padding:16px;margin:16px 0}button{padding:11px 18px;background:#087f79;color:white;border:0;border-radius:8px}@media print{button{display:none}}</style><h1>🔬 Mikroskop Gözlem Raporu</h1><p>Şeyma Hocanın Sanal Biyoloji Laboratuvarı</p><section><h2>Deney bilgileri</h2><p><b>Preparat:</b> '+esc(names[kind])+'</p><p><b>Toplam büyütme:</b> '+(Number(objective.value)*10)+'x</p><p><b>Odak:</b> '+esc(focusStatus.textContent)+'</p><p><b>Gözlem noktası:</b> '+(point?'%'+Math.round(point.x*100)+' / %'+Math.round(point.y*100):'Seçilmedi')+'</p></section><section><h2>Öğrenci gözlemi</h2><p style="white-space:pre-wrap">'+esc(note)+'</p></section><p>Not: Bu rapor, sanal mikroskop etkinliğinde girilen gözlem verilerine dayanır.</p><button onclick="window.print()">Yazdır / PDF olarak kaydet</button></html>');report.document.close();
+});
+document.querySelectorAll('.quiz-question').forEach(q=>q.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+ const f=q.querySelector('.feedback');f.textContent=btn.dataset.answer==='correct'?'Doğru cevap! 🎉':'Tekrar düşün, ipuçlarını incele.';f.style.color=btn.dataset.answer==='correct'?'#42d6a0':'#f0a0a0';
+})));
+window.addEventListener('resize',resize);resize();
 </script>
 <script src="lab-nav.js"></script>
 </body>
