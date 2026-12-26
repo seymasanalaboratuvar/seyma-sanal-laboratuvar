@@ -51,7 +51,41 @@
     .lab-global-nav .lab-nav-links{justify-content:flex-start;width:100%;gap:5px}
     .lab-global-nav .lab-nav-links a{font-size:12px;padding:8px 10px}
     .task-grid,.trait-grid,.mini-options,.ex-choice-grid,.ex-sort-grid{grid-template-columns:1fr!important}
-  }`;
+  }
+
+  /* SIMULASYON İÇ PANELLERİ: koyu petrol tema */
+  .station{background:linear-gradient(145deg,#102b3d,#0b2030)!important;border:1px solid #31536a!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important}
+  .station-head{background:linear-gradient(110deg,#123b50,#126b70)!important;color:#effcff!important;border-bottom:1px solid #34717a!important}
+  .station-head .kicker{color:#73eee2!important}
+  .station-head h4{color:#f2fbff!important}
+  .station-body{background:#102536!important;color:#e9f5ff!important}
+  .station-body>p,.station-body .note{color:#bdd0dc!important}
+  .sim-gauge,.sim-readout,.sort-zone,.sort-chip{background:linear-gradient(145deg,#15364a,#10293b)!important;border:1px solid #31566b!important;color:#e9f5ff!important}
+  .sim-gauge .kicker,.sim-readout strong,.sort-zone strong{color:#73eee2!important}
+  .sim-temp{color:#65e4dc!important}
+  .sim-readout p,.sim-readout div{color:#d2e2ec!important}
+  .sim-range{accent-color:#43d9d0!important}
+  .sim-gauge .note{color:#a9c3d2!important}
+  .sort-chip.placed{background:#123d36!important;border-color:#2b9b7b!important;color:#c5f6e3!important}
+  .sort-zone.over{background:#174052!important;border-color:#43d9d0!important}
+  .station-feedback{background:#153347!important;border:1px solid #31536a!important;color:#e9f5ff!important}
+  .station-feedback.good{background:#123d36!important;color:#b9f3d9!important}
+  .station-feedback.bad{background:#482b35!important;color:#ffd0d6!important}
+  .question-box{background:linear-gradient(145deg,#122c3e,#0e2434)!important;border-color:#31536a!important;color:#e9f5ff!important}
+  .question-box h3,.question-box .kicker{color:#e9f5ff!important}
+  .answer,.secondary{background:#153247!important;border-color:#31566b!important;color:#e9f5ff!important}
+  .answer:hover:not(:disabled),.secondary:hover:not(:disabled){background:#1a4656!important;border-color:#43d9d0!important;color:#fff!important}
+  .answer.correct{background:#123d36!important;border-color:#2b9b7b!important;color:#c5f6e3!important}
+  .answer.wrong{background:#482b35!important;border-color:#a65363!important;color:#ffd0d6!important}
+  .result{background:linear-gradient(145deg,#15384b,#102a3b)!important;border:1px solid #3b687b!important;color:#e9f5ff!important}
+  .result .kicker{color:#73eee2!important}
+  .result strong{color:#65e4dc!important}
+  .result h3,.result p{color:#e9f5ff!important}
+  .progress{background:#29495d!important}
+  .progress #bar{background:linear-gradient(90deg,#18a7a3,#43d9d0)!important}
+  .scoreline,.quiz-top,.question-box .note{color:#b9ccda!important}
+  @media(max-width:620px){.station-body{padding:16px!important}.sim-layout,.sort-bank,.sort-zones{grid-template-columns:1fr!important}}
+  `;
 
   function install() {
     if (document.querySelector(".lab-global-nav")) return;
