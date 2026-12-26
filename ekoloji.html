@@ -78,4 +78,6 @@ $('terms').innerHTML=TERMS.map(t=>`<button class="term"><b>${t[0]}</b><span>TanÄ
 window.addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e')eat();if(k==='q')drink();if(k==='o')observe();if(k==='Escape')$('foodModal').classList.add('hidden')});window.addEventListener('keyup',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});window.addEventListener('blur',()=>keys={});document.querySelectorAll('#pad button').forEach(b=>{let d=b.dataset.dir;b.onpointerdown=e=>{e.preventDefault();keys[d]=true};['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false))});canvas.addEventListener('pointerdown',e=>{if(!running||paused||!player)return;let r=canvas.getBoundingClientRect();target={x:(e.clientX-r.left)/r.width*1000,y:(e.clientY-r.top)/r.height*560};say('Hedef belirlendi')});
 function frame(now){let dt=Math.min(.05,(now-last)/1000||0);last=now;try{step(dt);draw()}catch(err){console.error(err);$('status').textContent='Oyun hatasÄ±: '+err.message;paused=true}requestAnimationFrame(frame)}seed();draw();requestAnimationFrame(frame);
 })();
-</script></body></html>
+</script>
+ <script src="lab-nav.js"></script>
+ </body></html>
