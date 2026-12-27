@@ -113,52 +113,46 @@ const structureData={
  leaf:[['Hücre duvarı','Bitki hücresine şekil ve dayanıklılık kazandırır.','Görevi: Hücreyi desteklemek ve korumak.'],['Kloroplast','Klorofil pigmenti içeren organeldir.','Görevi: Fotosentezin gerçekleşmesini sağlamak.'],['Sitoplazma','Organellerin bulunduğu hücre içi ortamdır.','Görevi: Metabolik olaylara ortam sağlamak.'],['Koful','Hücre özsuyunu içeren zarlı yapıdır.','Görevi: Depolama ve turgor basıncına katkı sağlamak.']]
 };
 
+
 function renderStructures() {
   const box = document.getElementById("structureButtons");
-  box.innerHTML = "";
+  const info = document.querySelector("#structureButtons + .info-card");
 
-  const title = document.getElementById("structureTitle");
-  const description = document.getElementById("structureDescription");
-  const func = document.getElementById("structureFunction");
+  box.innerHTML = "";
 
   structureData[kind].forEach((item, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = item[0];
-    button.dataset.structureIndex = index;
+
+    button.onclick = function () {
+      document.getElementById("structureTitle").textContent = item[0];
+      document.getElementById("structureDescription").textContent = item[1];
+      document.getElementById("structureFunction").textContent = item[2];
+
+      box.querySelectorAll("button").forEach(b => {
+        b.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      if (info) {
+        info.style.border = "2px solid #42d6c5";
+        info.style.background = "#164456";
+      }
+    };
+
     box.appendChild(button);
   });
 
-  title.textContent = "Bir yapı seç";
-  description.textContent = "İncelemek istediğin hücre yapısına dokun.";
-  func.textContent = "";
-
-  box.onclick = function(event) {
-    const button = event.target.closest("button[data-structure-index]");
-    if (!button) return;
-
-    const item = structureData[kind][Number(button.dataset.structureIndex)];
-
-    box.querySelectorAll("button").forEach(b => {
-      b.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    title.textContent = item[0];
-    description.textContent = item[1];
-    func.textContent = item[2];
-
-    const info = document.getElementById("structureInfo");
-    if (info) {
-      info.style.border = "2px solid #42d6c5";
-      info.style.background = "#164456";
-      info.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  };
+  document.getElementById("structureTitle").textContent = "Bir yapı seç";
+  document.getElementById("structureDescription").textContent =
+    "İncelemek istediğin hücre yapısına tıkla.";
+  document.getElementById("structureFunction").textContent = "";
 }
 
 renderStructures();
+
 
 document.getElementById('saveNote').addEventListener('click',()=>{
  const note=document.getElementById('notes').value.trim();if(!note){document.getElementById('noteFeedback').textContent='Önce gözlemini yazmalısın.';return}
