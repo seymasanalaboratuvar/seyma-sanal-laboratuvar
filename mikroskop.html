@@ -7,9 +7,8 @@
 <link rel="stylesheet" href="lab-theme.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-:root{--teal:#42d6c5;--panel:#102c3b;--line:#285064;--muted:#a9c2ce}
-*{box-sizing:border-box}
-body{margin:0;background:#071c2a;color:#edf7fa;font-family:Nunito,sans-serif}
+:root{--teal:#42d6c5;--line:#285064;--muted:#a9c2ce}
+*{box-sizing:border-box}body{margin:0;background:#071c2a;color:#edf7fa;font-family:Nunito,sans-serif}
 header{position:sticky;top:0;z-index:5;padding:15px 4%;background:#061522ed;border-bottom:1px solid #214254;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .brand{font-weight:900}.back{color:var(--teal);text-decoration:none;font-weight:800}
 main{max-width:1120px;margin:28px auto;padding:0 18px}
@@ -35,10 +34,12 @@ input{accent-color:var(--teal)}input[type=range]{width:115px}
 textarea{width:100%;min-height:110px;border:1px solid #416273;background:#0b2230;color:white;border-radius:13px;padding:13px;font:14px Nunito;resize:vertical}
 .observation{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.feedback{font-weight:800;font-size:13px;margin-top:9px;color:var(--teal)}
 .quiz-question,.info-card{background:#143344;padding:15px;border-radius:14px;margin:10px 0;border:1px solid #294e60}
-.quiz-question button{display:block;width:100%;text-align:left;border:1px solid #31596b;background:#0e2938;padding:10px 12px;border-radius:9px;margin-top:7px;cursor:pointer;color:#edf7fa}
 .structure-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
 .structure-buttons button{background:#173b4d;border:1px solid #31596b;color:white;padding:11px;border-radius:11px;cursor:pointer;font:800 13px Nunito}
 .structure-buttons button.active{border:2px solid var(--teal);background:#164b55}
+.info-card{min-height:110px;transition:background .2s,border .2s}
+.structure-result-label{font-size:11px;letter-spacing:1px;color:var(--teal);font-weight:900;margin-bottom:7px}
+.quiz-question button{display:block;width:100%;text-align:left;border:1px solid #31596b;background:#0e2938;padding:10px 12px;border-radius:9px;margin-top:7px;cursor:pointer;color:#edf7fa}
 footer{text-align:center;color:#91aeba;padding:25px;font-size:12px}
 @media(max-width:650px){.preparats{grid-template-columns:1fr}.screen{height:300px}.panel{padding:15px}header{flex-wrap:wrap}}
 @media print{header,.no-print,#quizPanel{display:none!important}body{background:white;color:#152b36}.panel,.intro{box-shadow:none;background:white;color:#152b36;border:1px solid #aaa}p{color:#333}}
@@ -62,11 +63,11 @@ footer{text-align:center;color:#91aeba;padding:25px;font-size:12px}
 <button class="secondary" id="centerView" type="button">⌖ Görüntüyü ortala</button>
 </div><div class="stats"><div class="stat" id="magnification">Toplam büyütme: 100x</div><div class="stat" id="focusStatus">Odak: Orta</div><div class="stat" id="pointStatus">Gözlem noktası: seçilmedi</div></div></div>
 <p class="note">Görüntüyü sürükleyerek alanı gez. Bir noktaya tıklayarak gözlem konumunu işaretle. Eğitim amaçlı dijital görüntüleme simülasyonudur.</p></section>
-<section class="panel"><h2>3. Hücre yapılarını keşfet</h2><p>Seçili preparata göre listelenen yapılara dokun. Açıklama ve görev bilgisi aşağıda görüntülenir.</p><div class="structure-buttons" id="structureButtons"></div><div class="info-card" id="structureInfo"><h3 id="structureTitle">Bir yapı seç</h3><p id="structureDescription">İncelemek istediğin hücre yapısına dokun.</p><strong id="structureFunction"></strong></div></section>
-<section class="panel"><h2>4. Gözlem defterim 📝</h2><p>Preparatta gördüğün hücre biçimini, belirgin yapıları ve dikkatini çeken özellikleri yaz.</p><textarea id="notes" placeholder="Örneğin: Hücreler köşeli ve yan yana dizilmiş görünüyor..."></textarea><div class="observation no-print"><button class="action" id="saveNote">Gözlemimi kaydet</button><button class="action" id="printReport">📄 Gözlem raporu / PDF</button><span class="feedback" id="noteFeedback"></span></div><div class="stat" id="savedObservation" style="display:block;margin-top:12px">Henüz gözlem kaydedilmedi.</div></section>
+<section class="panel"><h2>3. Hücre yapılarını keşfet</h2><p>Seçili preparata göre listelenen yapılara dokun. Seçtiğin yapının adı, açıklaması ve görevi aşağıda açılır.</p><div class="structure-buttons" id="structureButtons"></div><div class="info-card" id="structureInfo" aria-live="polite"><div class="structure-result-label">SEÇİLEN HÜCRE YAPISI</div><h3 id="structureTitle">Henüz seçim yapılmadı</h3><p id="structureDescription">Hücre yapılarından birine tıkla. Bilgileri burada göreceksin.</p><strong id="structureFunction"></strong></div></section>
+<section class="panel"><h2>4. Gözlem defterim 📝</h2><p>Preparatta gördüğün hücre biçimini, belirgin yapıları ve dikkatini çeken özellikleri yaz.</p><textarea id="notes" placeholder="Örneğin: Hücreler köşeli ve yan yana dizilmiş görünüyor..."></textarea><div class="observation no-print"><button class="action" id="saveNote" type="button">Gözlemimi kaydet</button><button class="action" id="printReport" type="button">📄 Gözlem raporu / PDF</button><span class="feedback" id="noteFeedback"></span></div><div class="stat" id="savedObservation" style="display:block;margin-top:12px">Henüz gözlem kaydedilmedi.</div></section>
 <section class="panel" id="quizPanel"><h2>5. Bilgini kontrol et</h2>
-<div class="quiz-question"><strong>Soğan zarı hücrelerinde hücre sınırlarını belirginleştiren yapı hangisidir?</strong><button data-answer="wrong">Hücre zarı tek başına</button><button data-answer="correct">Hücre duvarı</button><button data-answer="wrong">Kloroplast</button><div class="feedback"></div></div>
-<div class="quiz-question"><strong>Elodea yaprak hücrelerinde yeşil renkli yapılar hangileridir?</strong><button data-answer="wrong">Lizozomlar</button><button data-answer="correct">Kloroplastlar</button><button data-answer="wrong">Sentrozomlar</button><div class="feedback"></div></div>
+<div class="quiz-question"><strong>Soğan zarı hücrelerinde hücre sınırlarını belirginleştiren yapı hangisidir?</strong><button data-answer="wrong" type="button">Hücre zarı tek başına</button><button data-answer="correct" type="button">Hücre duvarı</button><button data-answer="wrong" type="button">Kloroplast</button><div class="feedback"></div></div>
+<div class="quiz-question"><strong>Elodea yaprak hücrelerinde yeşil renkli yapılar hangileridir?</strong><button data-answer="wrong" type="button">Lizozomlar</button><button data-answer="correct" type="button">Kloroplastlar</button><button data-answer="wrong" type="button">Sentrozomlar</button><div class="feedback"></div></div>
 </section></main><footer>KEŞFET · İNCELE · ÖĞREN | Şeyma Hocanın Sanal Laboratuvarı</footer>
 <script>
 const canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),objective=document.getElementById('objective'),focus=document.getElementById('focus');
@@ -77,7 +78,7 @@ const microPhotos={onion:new Image(),cheek:new Image(),leaf:new Image()};
 microPhotos.onion.src='https://commons.wikimedia.org/wiki/Special:FilePath/Onion%20epidermis%20high%20power.jpg';
 microPhotos.cheek.src='https://commons.wikimedia.org/wiki/Special:FilePath/Microscopic%20Image%20of%20Human%20Cheek%20Cells.jpg';
 microPhotos.leaf.src='https://commons.wikimedia.org/wiki/Special:FilePath/Elodea%20cells%20under%20microscope.jpg';
-Object.values(microPhotos).forEach(img=>{img.onload=draw;img.onerror=()=>{draw();console.warn('Mikroskop görseli yüklenemedi:',img.src)}});
+Object.values(microPhotos).forEach(img=>{img.onload=draw;img.onerror=()=>draw()});
 function resize(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
 function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;ctx.clearRect(0,0,w,h);
@@ -107,50 +108,41 @@ canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-dra
 canvas.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved){const r=canvas.getBoundingClientRect();point={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};document.getElementById('pointStatus').textContent='Gözlem noktası: %'+Math.round(point.x*100)+' / %'+Math.round(point.y*100);draw()}drag=null});
 canvas.addEventListener('pointercancel',()=>drag=null);
 document.getElementById('centerView').addEventListener('click',()=>{panX=panY=0;point=null;document.getElementById('pointStatus').textContent='Görüntü ortalandı';draw()});
+
 const structureData={
  onion:[['Hücre duvarı','Hücreyi çevreleyen, şekil ve destek sağlayan sert yapıdır.','Görevi: Hücreye dayanıklılık ve şekil kazandırmak.'],['Çekirdek','Hücrenin kalıtsal materyalini taşır.','Görevi: Hücresel faaliyetleri yönetmek.'],['Sitoplazma','Hücre zarı ile çekirdek arasını dolduran yarı akışkan bölgedir.','Görevi: Metabolik olaylara ortam sağlamak.'],['Koful','Hücre içinde sıvı ve çeşitli maddeleri bulundurabilir.','Görevi: Depolama ve su dengesine katkı sağlamak.']],
  cheek:[['Hücre zarı','Hücreyi dış ortamdan ayıran seçici geçirgen yapıdır.','Görevi: Madde alışverişini düzenlemek.'],['Çekirdek',"DNA'nın bulunduğu hücresel yapıdır.",'Görevi: Hücresel faaliyetleri yönetmek.'],['Sitoplazma','Hücre zarının içinde bulunan jel kıvamındaki bölgedir.','Görevi: Hücresel tepkimelere ortam sağlamak.']],
  leaf:[['Hücre duvarı','Bitki hücresine şekil ve dayanıklılık kazandırır.','Görevi: Hücreyi desteklemek ve korumak.'],['Kloroplast','Klorofil pigmenti içeren organeldir.','Görevi: Fotosentezin gerçekleşmesini sağlamak.'],['Sitoplazma','Organellerin bulunduğu hücre içi ortamdır.','Görevi: Metabolik olaylara ortam sağlamak.'],['Koful','Hücre özsuyunu içeren zarlı yapıdır.','Görevi: Depolama ve turgor basıncına katkı sağlamak.']]
 };
 
-
-
-function showStructure(index) {
-  const item = structureData[kind][index];
-
-  document.getElementById("structureTitle").textContent = item[0];
-  document.getElementById("structureDescription").textContent = item[1];
-  document.getElementById("structureFunction").textContent = item[2];
-
-  document.getElementById("structureInfo").style.display = "block";
-
-  document.querySelectorAll("#structureButtons button").forEach((button, i) => {
-    button.classList.toggle("active", i === index);
+function renderStructures(){
+ const box=document.getElementById('structureButtons');
+ const title=document.getElementById('structureTitle');
+ const description=document.getElementById('structureDescription');
+ const func=document.getElementById('structureFunction');
+ box.replaceChildren();
+ structureData[kind].forEach((item,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=item[0];
+  button.addEventListener('click',()=>{
+   box.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+   button.classList.add('active');
+   title.textContent=item[0];
+   description.textContent=item[1];
+   func.textContent=item[2];
+   const info=document.getElementById('structureInfo');
+   info.style.border='2px solid #42d6c5';
+   info.style.background='#164456';
+   info.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
+  box.appendChild(button);
+ });
+ title.textContent='Bir yapı seç';
+ description.textContent='Hücre yapılarından birine tıkla. Bilgileri burada göreceksin.';
+ func.textContent='';
 }
-
-function renderStructures() {
-  const box = document.getElementById("structureButtons");
-  box.innerHTML = "";
-
-  structureData[kind].forEach((item, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = item[0];
-    button.setAttribute("onclick", "showStructure(" + index + ")");
-    box.appendChild(button);
-  });
-
-  document.getElementById("structureTitle").textContent = "Bir yapı seç";
-  document.getElementById("structureDescription").textContent =
-    "Hücre yapılarından birine tıkla. Bilgileri burada göreceksin.";
-  document.getElementById("structureFunction").textContent = "";
-}
-
-window.showStructure = showStructure;
 renderStructures();
-
-
 
 document.getElementById('saveNote').addEventListener('click',()=>{
  const note=document.getElementById('notes').value.trim();if(!note){document.getElementById('noteFeedback').textContent='Önce gözlemini yazmalısın.';return}
