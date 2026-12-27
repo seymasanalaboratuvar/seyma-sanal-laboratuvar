@@ -62,7 +62,7 @@ footer{text-align:center;color:#91aeba;padding:25px;font-size:12px}
 <button class="secondary" id="centerView" type="button">⌖ Görüntüyü ortala</button>
 </div><div class="stats"><div class="stat" id="magnification">Toplam büyütme: 100x</div><div class="stat" id="focusStatus">Odak: Orta</div><div class="stat" id="pointStatus">Gözlem noktası: seçilmedi</div></div></div>
 <p class="note">Görüntüyü sürükleyerek alanı gez. Bir noktaya tıklayarak gözlem konumunu işaretle. Eğitim amaçlı dijital görüntüleme simülasyonudur.</p></section>
-<section class="panel"><h2>3. Hücre yapılarını keşfet</h2><p>Seçili preparata göre listelenen yapılara dokun. Açıklama ve görev bilgisi aşağıda görüntülenir.</p><div class="structure-buttons" id="structureButtons"></div><div class="info-card"><h3 id="structureTitle">Bir yapı seç</h3><p id="structureDescription">İncelemek istediğin hücre yapısına dokun.</p><strong id="structureFunction"></strong></div></section>
+<section class="panel"><h2>3. Hücre yapılarını keşfet</h2><p>Seçili preparata göre listelenen yapılara dokun. Açıklama ve görev bilgisi aşağıda görüntülenir.</p><div class="structure-buttons" id="structureButtons"></div><div class="info-card" id="structureInfo"><h3 id="structureTitle">Bir yapı seç</h3><p id="structureDescription">İncelemek istediğin hücre yapısına dokun.</p><strong id="structureFunction"></strong></div></section>
 <section class="panel"><h2>4. Gözlem defterim 📝</h2><p>Preparatta gördüğün hücre biçimini, belirgin yapıları ve dikkatini çeken özellikleri yaz.</p><textarea id="notes" placeholder="Örneğin: Hücreler köşeli ve yan yana dizilmiş görünüyor..."></textarea><div class="observation no-print"><button class="action" id="saveNote">Gözlemimi kaydet</button><button class="action" id="printReport">📄 Gözlem raporu / PDF</button><span class="feedback" id="noteFeedback"></span></div><div class="stat" id="savedObservation" style="display:block;margin-top:12px">Henüz gözlem kaydedilmedi.</div></section>
 <section class="panel" id="quizPanel"><h2>5. Bilgini kontrol et</h2>
 <div class="quiz-question"><strong>Soğan zarı hücrelerinde hücre sınırlarını belirginleştiren yapı hangisidir?</strong><button data-answer="wrong">Hücre zarı tek başına</button><button data-answer="correct">Hücre duvarı</button><button data-answer="wrong">Kloroplast</button><div class="feedback"></div></div>
@@ -114,44 +114,42 @@ const structureData={
 };
 
 
+
+function showStructure(index) {
+  const item = structureData[kind][index];
+
+  document.getElementById("structureTitle").textContent = item[0];
+  document.getElementById("structureDescription").textContent = item[1];
+  document.getElementById("structureFunction").textContent = item[2];
+
+  document.getElementById("structureInfo").style.display = "block";
+
+  document.querySelectorAll("#structureButtons button").forEach((button, i) => {
+    button.classList.toggle("active", i === index);
+  });
+}
+
 function renderStructures() {
   const box = document.getElementById("structureButtons");
-  const info = document.querySelector("#structureButtons + .info-card");
-
   box.innerHTML = "";
 
   structureData[kind].forEach((item, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = item[0];
-
-    button.onclick = function () {
-      document.getElementById("structureTitle").textContent = item[0];
-      document.getElementById("structureDescription").textContent = item[1];
-      document.getElementById("structureFunction").textContent = item[2];
-
-      box.querySelectorAll("button").forEach(b => {
-        b.classList.remove("active");
-      });
-
-      button.classList.add("active");
-
-      if (info) {
-        info.style.border = "2px solid #42d6c5";
-        info.style.background = "#164456";
-      }
-    };
-
+    button.setAttribute("onclick", "showStructure(" + index + ")");
     box.appendChild(button);
   });
 
   document.getElementById("structureTitle").textContent = "Bir yapı seç";
   document.getElementById("structureDescription").textContent =
-    "İncelemek istediğin hücre yapısına tıkla.";
+    "Hücre yapılarından birine tıkla. Bilgileri burada göreceksin.";
   document.getElementById("structureFunction").textContent = "";
 }
 
+window.showStructure = showStructure;
 renderStructures();
+
 
 
 document.getElementById('saveNote').addEventListener('click',()=>{
